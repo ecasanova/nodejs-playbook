@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mod-intro",
+    "title": "Introducción a Node.js",
+    "summary": "Historia del runtime, arquitectura basada en V8 y diferencias con otros entornos." ,
+    "completed": true
+  },
+  {
+    "id": "mod-modules",
+    "title": "Módulos y sistema de paquetes",
+    "summary": "Uso de CommonJS, ES Modules, npm scripts y estructura de proyecto.",
+    "completed": true
+  },
+  {
+    "id": "mod-async",
+    "title": "Asincronía con Promesas y async/await",
+    "summary": "Callbacks, promesas, manejo de errores y patrones de concurrencia simples.",
+    "completed": false
+  }
+]

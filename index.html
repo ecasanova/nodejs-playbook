@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados Curso Node.js</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Resultados del Curso de Node.js</h1>
+      <p class="subtitle">Seguimiento de objetivos, evidencias y conceptos clave del aprendizaje</p>
+    </header>
+    <main>
+      <section class="overview">
+        <h2>Contexto</h2>
+        <p>Este resumen acompaña el avance en un curso introductorio de Node.js. Reúne el estado de los key results del trimestre, los entregables esperados para evidenciar el progreso y los conceptos técnicos más relevantes estudiados.</p>
+        <div class="highlights">
+          <article>
+            <h3>Horas invertidas</h3>
+            <p><strong>10 h</strong> planificadas en Udemy · <span class="callout">Registrar captura de “Course progress”.</span></p>
+          </article>
+          <article>
+            <h3>Proyecto final</h3>
+            <p>REST API o CLI simple desplegada en GitHub con README explicativo y documentación mínima.</p>
+          </article>
+          <article>
+            <h3>Entrega final</h3>
+            <p>Una página de referencia que consolide módulos, async/await, manejo de errores y configuración.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="results">
+        <h2>Key Results</h2>
+        <div class="results-grid">
+          <article class="result-card">
+            <div class="card-header">
+              <h3>KR 2.1</h3>
+              <span class="status success">Completado</span>
+            </div>
+            <p class="objective">Finalizar un curso de Node.js en Udemy con duración mínima de 6 horas y obtener el certificado.</p>
+            <ul class="deliverables">
+              <li>Descargar el certificado oficial en PDF.</li>
+              <li>Almacenar copia de seguridad en Drive/Notion.</li>
+              <li>Anotar principales módulos cubiertos.</li>
+            </ul>
+            <p class="evidence">Evidencia sugerida: captura del certificado descargado.</p>
+          </article>
+
+          <article class="result-card">
+            <div class="card-header">
+              <h3>KR 2.2</h3>
+              <span class="status warning">En progreso</span>
+            </div>
+            <p class="objective">Registrar al menos 10 horas de estudio en Udemy y documentar el avance con evidencias.</p>
+            <ul class="deliverables">
+              <li>Tomar captura de la vista “Course progress”.</li>
+              <li>Registrar notas de las secciones clave.</li>
+              <li>Actualizar bitácora semanal de estudio.</li>
+            </ul>
+            <p class="evidence">Evidencia sugerida: screenshot del dashboard de progreso.</p>
+          </article>
+
+          <article class="result-card">
+            <div class="card-header">
+              <h3>KR 2.3</h3>
+              <span class="status planned">Planeado</span>
+            </div>
+            <p class="objective">Publicar un proyecto de ejemplo (REST API o CLI) inspirado en el curso, incluyendo README básico.</p>
+            <ul class="deliverables">
+              <li>Repositorio en GitHub con instrucciones de instalación.</li>
+              <li>Endpoints o comandos documentados en el README.</li>
+              <li>Script de arranque y archivo de configuración de entorno.</li>
+            </ul>
+            <p class="evidence">Evidencia sugerida: enlace al repositorio público.</p>
+          </article>
+
+          <article class="result-card">
+            <div class="card-header">
+              <h3>KR 2.4</h3>
+              <span class="status planned">Planeado</span>
+            </div>
+            <p class="objective">Producir una página de resumen con conceptos fundamentales de Node.js.</p>
+            <ul class="deliverables">
+              <li>Explicación de módulos, async/await, manejo de errores y configuración.</li>
+              <li>Ejemplos cortos reutilizables en el proyecto.</li>
+              <li>Sección de buenas prácticas para producción.</li>
+            </ul>
+            <p class="evidence">Evidencia sugerida: PDF o enlace compartido públicamente.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="concepts">
+        <h2>Resumen de Conceptos Clave</h2>
+        <div class="concepts-grid">
+          <article>
+            <h3>Módulos</h3>
+            <p>Node.js soporta CommonJS (<code>module.exports</code>/<code>require()</code>) y ES Modules (<code>export</code>/<code>import</code>). Los módulos permiten encapsular responsabilidad y facilitan pruebas unitarias.</p>
+            <div class="code-snippet">
+              <pre><code>// user.service.js
+const db = require('./db');
+
+module.exports = async function findUser(id) {
+  return db.users.find({ id });
+};
+</code></pre>
+            </div>
+            <p class="tip">Tip: al migrar a ES Modules, añade <code>"type": "module"</code> en <code>package.json</code>.</p>
+          </article>
+
+          <article>
+            <h3>Async/Await</h3>
+            <p>Permite escribir código asíncrono con sintaxis síncrona, apoyándose en Promesas. Ideal para secuencias que dependen de resultados previos.</p>
+            <div class="code-snippet">
+              <pre><code>// controllers/user.js
+exports.get = async (req, res, next) => {
+  try {
+    const user = await userService.find(req.params.id);
+    res.json(user);
+  } catch (err) {
+    next(err);
+  }
+};
+</code></pre>
+            </div>
+            <p class="tip">Tip: mantener los controladores livianos y delegar lógica en servicios.</p>
+          </article>
+
+          <article>
+            <h3>Manejo de Errores</h3>
+            <p>Unifica el manejo centralizado a través de middleware. Distingue errores operacionales (HTTP 4xx/5xx) de errores de programación.</p>
+            <div class="code-snippet">
+              <pre><code>// middlewares/error-handler.js
+module.exports = (err, _req, res, _next) => {
+  const status = err.status || 500;
+  res.status(status).json({
+    message: err.message || 'Error inesperado',
+  });
+};
+</code></pre>
+            </div>
+            <p class="tip">Tip: usa errores personalizados para validar entradas (<code>BadRequestError</code>).</p>
+          </article>
+
+          <article>
+            <h3>Variables de Entorno</h3>
+            <p>Centraliza configuraciones sensibles en <code>.env</code> y usa <code>process.env</code> para acceder a ellas. Define valores por defecto para evitar fallos.</p>
+            <div class="code-snippet">
+              <pre><code>// config/index.js
+require('dotenv').config();
+
+module.exports = {
+  port: process.env.PORT || 3000,
+  mongoUrl: process.env.MONGO_URL,
+};
+</code></pre>
+            </div>
+            <p class="tip">Tip: no subas el archivo <code>.env</code> al repositorio, utiliza <code>.env.example</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="next-steps">
+        <h2>Próximos Pasos</h2>
+        <ul>
+          <li>Agregar evidencias visuales (certificado, progreso y enlace al repositorio) cuando estén disponibles.</li>
+          <li>Publicar el proyecto de Node.js y enlazarlo desde esta página para seguimiento.</li>
+          <li>Convertir este resumen en un PDF o Notion page para compartir con el equipo.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2024 Resultados del curso Node.js</p>
+    </footer>
+  </div>
+</body>
+</html>

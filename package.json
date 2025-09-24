@@ -1,0 +1,21 @@
+{
+  "name": "nodejs-course-sample",
+  "version": "1.0.0",
+  "description": "Simple REST API de ejemplo basada en los conceptos del curso de Node.js",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "rest",
+    "api",
+    "curso"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
